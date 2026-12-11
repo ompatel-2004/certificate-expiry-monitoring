@@ -1,0 +1,27 @@
+# Private keys and certificates
+*.key
+*.pem
+*.p12
+*.pfx
+*.jks
+*.keystore
+monitored-certs/*.crt
+certs/*
+
+# Keep directory placeholders
+!certs/.gitkeep
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Generated files
+data/
+*.log
+
+# Editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

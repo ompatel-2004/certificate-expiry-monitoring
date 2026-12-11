@@ -1,0 +1,67 @@
+{
+  "uid": "certificate-expiry",
+  "title": "Certificate Expiry Monitoring",
+  "description": "Remaining validity of local and public TLS certificates.",
+  "tags": ["certificates", "tls", "monitoring"],
+  "timezone": "browser",
+  "schemaVersion": 39,
+  "version": 3,
+  "refresh": "30s",
+  "panels": [
+    {
+      "id": 1,
+      "title": "Certificates - Days Remaining",
+      "description": "Remaining validity of monitored local and public TLS certificates.",
+      "type": "gauge",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "gridPos": {
+        "h": 12,
+        "w": 24,
+        "x": 0,
+        "y": 0
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "label_replace((x509_cert_not_after - time()) / 86400, \"certificate\", \"$1\", \"filename\", \"(.*)\") or label_replace((probe_ssl_earliest_cert_expiry - time()) / 86400, \"certificate\", \"$1\", \"instance\", \"(.*)\")",
+          "instant": true,
+          "legendFormat": "{{certificate}}"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "d",
+          "decimals": 1,
+          "min": 0,
+          "max": 90,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {"color": "red", "value": null},
+              {"color": "yellow", "value": 7},
+              {"color": "green", "value": 21}
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "values": false,
+          "calcs": ["lastNotNull"],
+          "fields": ""
+        },
+        "orientation": "auto",
+        "showThresholdLabels": false,
+        "showThresholdMarkers": true
+      }
+    }
+  ],
+  "time": {
+    "from": "now-1h",
+    "to": "now"
+  }
+}

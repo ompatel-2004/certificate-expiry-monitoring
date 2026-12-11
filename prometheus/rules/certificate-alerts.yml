@@ -1,0 +1,70 @@
+groups:
+  - name: certificate-expiry-alerts
+    rules:
+      # Local certificate files - x509 exporter
+      - alert: CertificateExpiringIn21Days
+        expr: |
+          (x509_cert_not_after - time()) <= 21 * 86400
+          and (x509_cert_not_after - time()) > 7 * 86400
+        for: 1m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Certificate expires within 21 days"
+          description: "Certificate {{ $labels.filename }} has between 7 and 21 days remaining."
+
+      - alert: CertificateExpiringIn7Days
+        expr: |
+          (x509_cert_not_after - time()) <= 7 * 86400
+          and (x509_cert_not_after - time()) > 1 * 86400
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Certificate expires within 7 days"
+          description: "Certificate {{ $labels.filename }} has between 1 and 7 days remaining."
+
+      - alert: CertificateExpiringIn1Day
+        expr: |
+          (x509_cert_not_after - time()) <= 1 * 86400
+          and (x509_cert_not_after - time()) > 0
+        for: 1m
+        labels:
+          severity: emergency
+        annotations:
+          summary: "Certificate expires within 1 day"
+          description: "Certificate {{ $labels.filename }} has less than 1 day remaining."
+
+      # Public HTTPS certificates - Blackbox exporter
+      - alert: PublicCertificateExpiringIn21Days
+        expr: |
+          (probe_ssl_earliest_cert_expiry - time()) <= 21 * 86400
+          and (probe_ssl_earliest_cert_expiry - time()) > 7 * 86400
+        for: 1m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Public TLS certificate expires within 21 days"
+          description: "Public endpoint {{ $labels.instance }} has between 7 and 21 days remaining."
+
+      - alert: PublicCertificateExpiringIn7Days
+        expr: |
+          (probe_ssl_earliest_cert_expiry - time()) <= 7 * 86400
+          and (probe_ssl_earliest_cert_expiry - time()) > 1 * 86400
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Public TLS certificate expires within 7 days"
+          description: "Public endpoint {{ $labels.instance }} has between 1 and 7 days remaining."
+
+      - alert: PublicCertificateExpiringIn1Day
+        expr: |
+          (probe_ssl_earliest_cert_expiry - time()) <= 1 * 86400
+          and (probe_ssl_earliest_cert_expiry - time()) > 0
+        for: 1m
+        labels:
+          severity: emergency
+        annotations:
+          summary: "Public TLS certificate expires within 1 day"
+          description: "Public endpoint {{ $labels.instance }} has less than 1 day remaining."
