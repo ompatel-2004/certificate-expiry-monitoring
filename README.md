@@ -30,7 +30,7 @@ See [Architecture](docs/architecture.md).
 
 Clone the repository:
 
-    git clone <YOUR_GITHUB_REPOSITORY_URL>
+    git clone https://github.com/ompatel-2004/certificate-expiry-monitoring.git
     cd certificate-expiry-monitoring
 
 Run the setup script:
