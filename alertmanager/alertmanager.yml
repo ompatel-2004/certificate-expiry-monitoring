@@ -12,6 +12,7 @@ route:
 
 receivers:
   - name: mattermost
-    webhook_configs:
-      - url: "https://mattermost.example/hooks/REPLACE_WITH_WEBHOOK_ID"
+    slack_configs:
+      - api_url_file: /etc/alertmanager/secrets/mattermost_webhook_url
+        channel: "#monitoring-alerts"
         send_resolved: true

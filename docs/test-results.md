@@ -115,3 +115,11 @@ The following items require external input or access:
 ## 10. Scope
 
 All tests were performed in an isolated lab environment. No production infrastructure or company certificates were accessed or modified.
+
+## Monitoring alerts
+
+Prometheus successfully loaded all nine alert rules. All four monitoring targets and the HTTPS probe were healthy during normal operation.
+
+Blackbox Exporter was stopped temporarily to test failure detection. Prometheus raised the `MonitoringTargetDown` alert, which cleared after the exporter was restarted.
+
+The local test certificate also triggered `CertificateExpiringIn21Days`, confirming that certificate expiry monitoring was working as expected.
