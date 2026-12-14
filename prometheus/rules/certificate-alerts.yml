@@ -68,3 +68,32 @@ groups:
         annotations:
           summary: "Public TLS certificate expires within 1 day"
           description: "Public endpoint {{ $labels.instance }} has less than 1 day remaining."
+
+  - name: monitoring-health-alerts
+    rules:
+      - alert: BlackboxProbeFailed
+        expr: probe_success == 0
+        for: 2m
+        labels:
+          severity: critical
+        annotations:
+          summary: "HTTPS endpoint probe failed"
+          description: "The HTTPS probe for {{ $labels.instance }} has been failing for 2 minutes."
+
+      - alert: MonitoringTargetDown
+        expr: up == 0
+        for: 2m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Monitoring target is unavailable"
+          description: "Prometheus cannot scrape {{ $labels.job }} at {{ $labels.instance }}."
+
+      - alert: CertificateExporterMissing
+        expr: absent(up{job="x509-certificate-exporter"})
+        for: 2m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Certificate exporter is missing"
+          description: "Prometheus cannot find the certificate exporter target."

@@ -1,6 +1,6 @@
 services:
   prometheus:
-    image: prom/prometheus:latest
+    image: prom/prometheus@sha256:e04987641b57704f408e31f6373ba4138ecf27cb4a165d24aabb6c38fddd0f06
     container_name: certificate-prometheus
     restart: unless-stopped
     ports:
@@ -14,7 +14,7 @@ services:
       - alertmanager
 
   blackbox-exporter:
-    image: prom/blackbox-exporter:latest
+    image: prom/blackbox-exporter@sha256:ea1c7aa3ef3f307cd03e85f34abb604478ccb90b567fc690da0cd9776da76b13
     container_name: certificate-blackbox-exporter
     restart: unless-stopped
     volumes:
@@ -33,18 +33,19 @@ services:
       - "--listen-address=:9793"
 
   alertmanager:
-    image: prom/alertmanager:latest
+    image: prom/alertmanager@sha256:4e3d029e69c7f61dd53a2b31a3dc427a2b81736cffca185c0854075e07969e36
     container_name: certificate-alertmanager
     restart: unless-stopped
     ports:
       - "127.0.0.1:9093:9093"
     volumes:
       - ./alertmanager/alertmanager.yml:/etc/alertmanager/alertmanager.yml:ro
+      - ./secrets/mattermost_webhook_url:/etc/alertmanager/secrets/mattermost_webhook_url:ro
     command:
       - "--config.file=/etc/alertmanager/alertmanager.yml"
 
   grafana:
-    image: grafana/grafana:latest
+    image: grafana/grafana@sha256:0dcf4655bb133fe9f477dadc16c89b28d3da234b4598221ea693c391ac0d68b2
     container_name: certificate-grafana
     restart: unless-stopped
     ports:
