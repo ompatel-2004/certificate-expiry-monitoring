@@ -97,3 +97,15 @@ groups:
         annotations:
           summary: "Certificate exporter is missing"
           description: "Prometheus cannot find the certificate exporter target."
+
+      - alert: CertificateSourceReadErrors
+        expr: |
+          sum by (reason, source_name) (
+            increase(x509_source_errors_total{source_kind="file"}[5m])
+          ) > 0
+        for: 1m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Certificate source read error"
+          description: "The certificate source {{ $labels.source_name }} reported {{ $labels.reason }} errors."

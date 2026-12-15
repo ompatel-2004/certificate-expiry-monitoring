@@ -118,8 +118,12 @@ All tests were performed in an isolated lab environment. No production infrastru
 
 ## Monitoring alerts
 
-Prometheus successfully loaded all nine alert rules. All four monitoring targets and the HTTPS probe were healthy during normal operation.
+Prometheus successfully loaded all ten alert rules. All four monitoring targets and the HTTPS probe were healthy during normal operation.
 
 Blackbox Exporter was stopped temporarily to test failure detection. Prometheus raised the `MonitoringTargetDown` alert, which cleared after the exporter was restarted.
 
 The local test certificate also triggered `CertificateExpiringIn21Days`, confirming that certificate expiry monitoring was working as expected.
+
+The certificate exporter was also reporting permission errors while reading the `.gitkeep` placeholder. The placeholder was removed, and the permission error counter remained at zero during the follow-up check. A `CertificateSourceReadErrors` alert was added and validated with the other rules.
+
+The Grafana dashboard now includes monitoring status and active alerts panels alongside the certificate expiry gauge. Dashboard provisioning completed, and all three Prometheus queries returned data.
