@@ -116,10 +116,11 @@ The following items require external input or access:
 
 All tests were performed in an isolated lab environment. No production infrastructure or company certificates were accessed or modified.
 
-## Monitoring alerts
+## 11. Monitoring Alerts
 
-Prometheus successfully loaded all nine alert rules. All four monitoring targets and the HTTPS probe were healthy during normal operation.
-
-Blackbox Exporter was stopped temporarily to test failure detection. Prometheus raised the `MonitoringTargetDown` alert, which cleared after the exporter was restarted.
-
-The local test certificate also triggered `CertificateExpiringIn21Days`, confirming that certificate expiry monitoring was working as expected.
+1. All ten alert rules passed validation.
+2. Stopped Blackbox Exporter. `MonitoringTargetDown` fired for the exporter and HTTPS probe.
+3. Restarted the exporter. All four targets returned to `UP`, and both alerts resolved.
+4. `CertificateExpiringIn21Days` fired for the lab certificate as expected.
+5. Added monitoring status and active alerts panels to the Grafana dashboard.
+6. Added and validated `CertificateSourceReadErrors`. Functional testing remains pending.
