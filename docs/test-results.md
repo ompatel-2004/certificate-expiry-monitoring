@@ -119,8 +119,9 @@ All tests were performed in an isolated lab environment. No production infrastru
 ## 11. Monitoring Alerts
 
 1. All ten alert rules passed validation.
-2. Stopped Blackbox Exporter. `MonitoringTargetDown` fired for the exporter and HTTPS probe.
-3. Restarted the exporter. All four targets returned to `UP`, and both alerts resolved.
-4. `CertificateExpiringIn21Days` fired for the lab certificate as expected.
-5. Added monitoring status and active alerts panels to the Grafana dashboard.
-6. Added and validated `CertificateSourceReadErrors`. Functional testing remains pending.
+2. `BlackboxProbeFailed` fired when the HTTPS probe target was unavailable. The original target was restored and returned to healthy status.
+3. `CertificateExporterMissing` was updated to detect both a failed and missing exporter target. The alert fired during the failure test and the exporter recovered after restart.
+4. `MonitoringTargetDown` was tested successfully during the Blackbox exporter failure and recovery test.
+5. `CertificateExpiringIn21Days` fired for the lab certificate as expected.
+6. `CertificateSourceReadErrors` was added and validated. Functional testing remains pending.
+7. The Grafana dashboard includes certificate expiry, monitoring status and active alerts panels.

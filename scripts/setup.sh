@@ -28,7 +28,10 @@ if ! "${DOCKER[@]}" compose version >/dev/null 2>&1; then
     exit 1
 fi
 
-mkdir -p certs monitored-certs
+mkdir -p certs monitored-certs secrets
+touch secrets/mattermost_webhook_url
+chmod 700 secrets
+chmod 600 secrets/mattermost_webhook_url
 
 if ! find monitored-certs -maxdepth 1 -type f -name '*.crt' -print -quit | grep -q .; then
     echo "Generating a 14-day self-signed lab certificate..."
