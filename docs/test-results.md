@@ -1,6 +1,6 @@
 # Certificate Expiry Monitoring - Test Results
 
-**Test date:** 11 December 2026  
+**Test period:** 11–18 December 2026  
 **Environment:** AWS EC2 Ubuntu lab  
 **Deployment:** Docker Compose
 
@@ -119,9 +119,9 @@ All tests were performed in an isolated lab environment. No production infrastru
 ## 11. Monitoring Alerts
 
 1. All ten alert rules passed validation.
-2. `BlackboxProbeFailed` fired when the HTTPS probe target was unavailable. The original target was restored and returned to healthy status.
-3. `CertificateExporterMissing` was updated to detect both a failed and missing exporter target. The alert fired during the failure test and the exporter recovered after restart.
-4. `MonitoringTargetDown` was tested successfully during the Blackbox exporter failure and recovery test.
-5. `CertificateExpiringIn21Days` fired for the lab certificate as expected.
-6. `CertificateSourceReadErrors` was added and validated. Functional testing remains pending.
-7. The Grafana dashboard includes certificate expiry, monitoring status and active alerts panels.
+2. `BlackboxProbeFailed` fired when the HTTPS probe failed. The original target recovered successfully.
+3. `MonitoringTargetDown` fired when Blackbox Exporter was stopped and resolved after restart.
+4. `CertificateExporterMissing` fired when the x509 exporter stopped and resolved after recovery.
+5. `CertificateSourceReadErrors` fired when a temporary invalid certificate file was detected. The test file was removed after testing.
+6. `CertificateExpiringIn21Days` fired for the lab certificate as expected.
+7. Grafana displays certificate expiry, monitoring status and active alerts.
