@@ -90,7 +90,10 @@ groups:
           description: "Prometheus cannot scrape {{ $labels.job }} at {{ $labels.instance }}."
 
       - alert: CertificateExporterMissing
-        expr: absent(up{job="x509-certificate-exporter"})
+        expr: |
+          up{job="x509-certificate-exporter"} == 0
+          or
+          absent(up{job="x509-certificate-exporter"})
         for: 2m
         labels:
           severity: critical
